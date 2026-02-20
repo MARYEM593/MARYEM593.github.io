@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mariem Zoughlami · Développeuse Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:     #0d1117;
+    --bg2:    #161b22;
+    --bg3:    #21262d;
+    --border: #30363d;
+    --text:   #e6edf3;
+    --muted:  #8b949e;
+    --purple: #8b5cf6;
+    --pink:   #ec4899;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* HEADER WAVE */
+  .wave-header {
+    width: 100%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    padding: 60px 20px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wave-header::before {
+    content:'';
+    position:absolute; inset:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .wave-header::after {
+    content:'';
+    position:absolute; bottom:-1px; left:0; right:0;
+    height:55px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .wave-name {
+    font-size: clamp(34px, 6vw, 56px);
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .wave-sub {
+    font-family: 'Fira Code', monospace;
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  .typing-line {
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    color: #c4b5fd;
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #c4b5fd;
+    animation: typing 4s steps(60) infinite alternate, blink 0.8s step-end infinite;
+    max-width: 90%;
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  @keyframes typing { 0%{width:0} 60%{width:100%} 100%{width:100%} }
+  @keyframes blink  { 50%{border-color:transparent} }
+
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    padding-bottom: 16px;
+  }
+
+  .badge-img { height: 26px; transition: transform 0.2s; display:block; }
+  .badge-img:hover { transform: translateY(-2px); }
+
+  /* PAGE */
+  .page { max-width: 860px; margin: 0 auto; padding: 48px 20px 20px; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+  .sec-title {
+    font-size: 19px; font-weight: 700; color: var(--text);
+    margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+  }
+
+  /* CODE BLOCK */
+  .code-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: 'Fira Code', monospace;
+    font-size: 13.5px;
+    line-height: 2;
+    margin-bottom: 18px;
+  }
+
+  .code-bar {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .cd { width:12px; height:12px; border-radius:50%; }
+  .cd-r{background:#ff5f57} .cd-y{background:#febc2e} .cd-g{background:#28c840}
+  .cf { margin-left:auto; font-size:12px; color:var(--muted); }
+
+  .code-body { padding: 20px 24px; }
+
+  .kw{color:#ff7b72} .fn{color:#d2a8ff} .str{color:#a5d6ff}
+  .num{color:#79c0ff} .key{color:#7ee787} .cm{color:#8b949e;font-style:italic}
+
+  .bq {
+    border-left: 3px solid var(--purple);
+    padding: 12px 18px;
+    background: rgba(139,92,246,0.07);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* STACK */
+  .stack-cat { margin-bottom: 24px; }
+
+  .stack-cat-title {
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .tags { display:flex; flex-wrap:wrap; gap:7px; }
+
+  .tag {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: transform 0.15s;
+    cursor: default;
+  }
+  .tag:hover { transform: translateY(-2px); }
+
+  .tp { background:#1a1436; color:#c4b5fd; border-color:#3d2c8a; }
+  .tb { background:#0c2340; color:#93c5fd; border-color:#1e4a80; }
+  .tg { background:#0c2a1a; color:#86efac; border-color:#1a5c30; }
+  .tk { background:#2a0c20; color:#f9a8d4; border-color:#7c1f56; }
+  .to { background:#2a1500; color:#fdba74; border-color:#7c3800; }
+  .tw { background:#1a1a1a; color:#d1d5db; border-color:#374151; }
+
+  /* EXP TABLE */
+  .exp-table { width:100%; border-collapse:collapse; font-size:14px; }
+
+  .exp-table th {
+    text-align:left; padding:10px 14px;
+    font-size:11px; font-weight:600; color:var(--muted);
+    border-bottom:1px solid var(--border);
+    font-family:'Fira Code',monospace;
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+
+  .exp-table td { padding:14px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  .exp-table tr:last-child td { border-bottom:none; }
+  .exp-table tr:hover td { background:rgba(255,255,255,0.02); }
+
+  .co { font-weight:700; color:var(--text); font-size:15px; }
+  .ro { color:var(--muted); font-size:12px; margin-top:2px; }
+
+  .date-pill {
+    font-family:'Fira Code',monospace; font-size:11px; color:var(--purple);
+    background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.2);
+    padding:3px 10px; border-radius:100px; white-space:nowrap;
+  }
+
+  /* STATS */
+  .stats-wrap { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:16px; }
+  .stats-wrap img { border-radius:10px; max-width:100%; }
+  .streak-wrap { text-align:center; }
+  .streak-wrap img { border-radius:10px; max-width:100%; }
+
+  /* VALUES */
+  .val-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+
+  .val-card {
+    background:var(--bg2); border:1px solid var(--border);
+    border-radius:10px; padding:18px 12px; text-align:center;
+    transition:all 0.2s;
+  }
+  .val-card:hover { border-color:rgba(139,92,246,0.4); background:rgba(139,92,246,0.05); }
+
+  .vi { font-size:22px; margin-bottom:8px; }
+  .vt { font-size:12px; font-weight:700; color:var(--text); margin-bottom:5px; }
+  .vd { font-size:11.5px; color:var(--muted); line-height:1.5; }
+
+  /* CONTACT */
+  .contact-links { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; }
+
+  .cl {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:9px 18px; border-radius:8px; font-size:13px; font-weight:500;
+    text-decoration:none; border:1px solid var(--border);
+    color:var(--text); background:var(--bg2);
+    font-family:'Fira Code',monospace; transition:all 0.2s;
+  }
+  .cl:hover { border-color:var(--purple); background:rgba(139,92,246,0.08); transform:translateY(-2px); }
+
+  .quote { text-align:center; font-style:italic; color:var(--muted); font-size:13.5px; }
+
+  /* FOOTER WAVE */
+  .wave-footer {
+    width:100%;
+    background:linear-gradient(135deg,#ec4899 0%,#8b5cf6 50%,#6366f1 100%);
+    height:100px; position:relative; overflow:hidden; margin-top:60px;
+  }
+  .wave-footer::before {
+    content:''; position:absolute; top:-1px; left:0; right:0; height:55px;
+    background:var(--bg); clip-path:ellipse(55% 100% at 50% 0%);
+  }
+  .wft {
+    position:absolute; bottom:14px; width:100%; text-align:center;
+    font-size:13px; color:rgba(255,255,255,0.7); font-family:'Fira Code',monospace;
+  }
+
+  /* REVEAL */
+  .r { opacity:0; transform:translateY(20px); transition:all 0.6s ease; }
+  .r.v { opacity:1; transform:translateY(0); }
+
+  @media(max-width:640px){
+    .val-grid{ grid-template-columns:repeat(2,1fr); }
+    .stats-wrap{ flex-direction:column; align-items:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wave-header">
+  <h1 class="wave-name">Mariem Zoughlami</h1>
+  <p class="wave-sub">💼 Développeuse Web | Front-End Soul ✨</p>
+  <div class="typing-line">⚛️ React.js • ▲ Next.js • 🔵 Drupal Developer • 🎨 Passionate about UI/UX & Modern Web</div>
+  <div class="badges-row">
+    <a href="https://linkedin.com/in/mariem-zoughlami" target="_blank">
+      <img class="badge-img" src="https://img.shields.io/badge/LinkedIn-Mariem%20Zoughlami-6366f1?style=for-the-badge&logo=linkedin&logoColor=white"/>
+    </a>
+    <a href="https://maryem593.github.io/MariemZoughlami.github.io/" target="_blank">
+      <img class="badge-img" src="https://img.shields.io/badge/Portfolio-Visit%20Now-ec4899?style=for-the-badge&logo=vercel&logoColor=white"/>
+    </a>
+    <a href="mailto:maryemzoughlami@gmail.com">
+      <img class="badge-img" src="https://img.shields.io/badge/Gmail-Contact%20Me-8b5cf6?style=for-the-badge&logo=gmail&logoColor=white"/>
+    </a>
+    <a href="https://github.com/MARYEM593" target="_blank">
+      <img class="badge-img" src="https://img.shields.io/badge/GitHub-MARYEM593-100000?style=for-the-badge&logo=github&logoColor=white"/>
+    </a>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- À PROPOS -->
+  <section class="r">
+    <h2 class="sec-title">🧬 À propos de moi</h2>
+    <div class="code-card">
+      <div class="code-bar">
+        <div class="cd cd-r"></div><div class="cd cd-y"></div><div class="cd cd-g"></div>
+        <span class="cf">mariem.ts</span>
+      </div>
+      <div class="code-body">
+        <span class="kw">const</span> <span class="fn">mariem</span>: <span class="fn">Developer</span> = {<br/>
+        &nbsp;&nbsp;<span class="key">role</span>       : <span class="str">"Développeuse Web @ Medianet 💼"</span>,<br/>
+        &nbsp;&nbsp;<span class="key">location</span>   : <span class="str">"Tunis, Tunisie 🇹🇳"</span>,<br/>
+        &nbsp;&nbsp;<span class="key">experience</span> : <span class="str">"+3 ans d'expérience"</span>,<br/>
+        &nbsp;&nbsp;<span class="key">stack</span>      : [<span class="str">"React.js"</span>, <span class="str">"Next.js"</span>, <span class="str">"Drupal"</span>, <span class="str">"WordPress"</span>],<br/>
+        &nbsp;&nbsp;<span class="key">passions</span>   : [<span class="str">"UI/UX"</span>, <span class="str">"Clean Code"</span>, <span class="str">"Modern Architecture"</span>],<br/>
+        &nbsp;&nbsp;<span class="key">available</span>  : <span class="num">true</span>, <span class="cm">// Open to new opportunities ✨</span><br/>
+        };
+      </div>
+    </div>
+    <div class="bq">💡 Transformer des idées complexes en interfaces élégantes et des architectures solides en expériences utilisateur mémorables.</div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- STACK -->
+  <section class="r">
+    <h2 class="sec-title">🚀 Stack Technique</h2>
+
+    <div class="stack-cat">
+      <div class="stack-cat-title">### 🎨 Front-End</div>
+      <div class="tags">
+        <span class="tag tb">⚛️ React.js</span>
+        <span class="tag tw">▲ Next.js</span>
+        <span class="tag tb">🌊 Tailwind CSS</span>
+        <span class="tag tp">🅱️ Bootstrap</span>
+        <span class="tag tk">💅 SASS</span>
+        <span class="tag to">JS JavaScript</span>
+        <span class="tag to">🌐 HTML5 / CSS3</span>
+      </div>
+    </div>
+
+    <div class="stack-cat">
+      <div class="stack-cat-title">### 🔵 CMS & Back-End</div>
+      <div class="tags">
+        <span class="tag tb">🔵 Drupal · Twig</span>
+        <span class="tag tg">🌿 WordPress</span>
+        <span class="tag tp">🐘 PHP · Laravel</span>
+        <span class="tag tg">🟢 Node.js</span>
+        <span class="tag tb">🗄️ MySQL</span>
+        <span class="tag to">🔗 API REST</span>
+      </div>
+    </div>
+
+    <div class="stack-cat">
+      <div class="stack-cat-title">### 🛠️ Outils & Méthodologies</div>
+      <div class="tags">
+        <span class="tag to">🔀 Git · GitHub</span>
+        <span class="tag tp">📮 Postman</span>
+        <span class="tag tb">🔄 Agile · Scrum</span>
+        <span class="tag to">⚙️ cPanel</span>
+        <span class="tag tk">🎨 Figma</span>
+        <span class="tag tg">📈 SEO</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- EXPÉRIENCE -->
+  <section class="r">
+    <h2 class="sec-title">💼 Expérience Professionnelle</h2>
+    <table class="exp-table">
+      <thead>
+        <tr>
+          <th></th><th>Entreprise</th><th>Rôle</th><th>Période</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🏢</td>
+          <td><div class="co">Medianet</div><div class="ro">Menzah 4, Ariana</div></td>
+          <td>Développeuse Web — React.js · Next.js · Drupal Full-Cycle</td>
+          <td><span class="date-pill">07/2024 → Présent</span></td>
+        </tr>
+        <tr>
+          <td>💻</td>
+          <td><div class="co">From Com</div><div class="ro">Freelance</div></td>
+          <td>Développeuse Web — HTML · CSS · JS · WordPress · cPanel</td>
+          <td><span class="date-pill">04/2024 → 06/2024</span></td>
+        </tr>
+        <tr>
+          <td>🌐</td>
+          <td><div class="co">Zeta Engineering</div><div class="ro">Rades, Ben Arous</div></td>
+          <td>Développeuse Web — React.js · Next.js · WordPress · SEO</td>
+          <td><span class="date-pill">02/2023 → 03/2024</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- STATS -->
+  <section class="r">
+    <h2 class="sec-title">📊 GitHub Stats</h2>
+    <div class="stats-wrap">
+      <img height="165" src="https://github-readme-stats.vercel.app/api?username=MARYEM593&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&bg_color=0D1117&title_color=8b5cf6&icon_color=ec4899&text_color=ffffff" alt="Stats"/>
+      <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MARYEM593&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=8b5cf6&text_color=ffffff" alt="Langs"/>
+    </div>
+    <div class="streak-wrap">
+      <img src="https://streak-stats.demolab.com?user=MARYEM593&theme=tokyonight&hide_border=true&background=0D1117&ring=8b5cf6&fire=ec4899&currStreakLabel=8b5cf6" alt="Streak"/>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- VALEURS -->
+  <section class="r">
+    <h2 class="sec-title">🌟 Ce qui me définit</h2>
+    <div class="val-grid">
+      <div class="val-card"><div class="vi">🎯</div><div class="vt">Orientée résultat</div><div class="vd">Des livrables propres et performants</div></div>
+      <div class="val-card"><div class="vi">🤝</div><div class="vt">Esprit d'équipe</div><div class="vd">Agile, collaborative, communicante</div></div>
+      <div class="val-card"><div class="vi">🔍</div><div class="vt">Souci du détail</div><div class="vd">Code maintenable & architecture solide</div></div>
+      <div class="val-card"><div class="vi">📚</div><div class="vt">Apprentissage continu</div><div class="vd">Toujours en veille technologique</div></div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- CONTACT -->
+  <section class="r">
+    <h2 class="sec-title">📬 Me contacter</h2>
+    <div class="contact-links">
+      <a href="mailto:maryemzoughlami@gmail.com" class="cl">💌 maryemzoughlami@gmail.com</a>
+      <a href="https://linkedin.com/in/mariem-zoughlami" class="cl" target="_blank">🔗 linkedin.com/in/mariem-zoughlami</a>
+      <a href="https://maryem593.github.io/MariemZoughlami.github.io/" class="cl" target="_blank">🌐 Mon Portfolio</a>
+      <a href="https://github.com/MARYEM593" class="cl" target="_blank">🐙 GitHub</a>
+    </div>
+    <p class="quote">✦ Si vous êtes arrivé jusqu'ici, c'est peut-être que mon profil mérite qu'on en discute !</p>
+  </section>
+
+</div>
+
+<div class="wave-footer">
+  <div class="wft">Conçu avec ❤️ par Mariem Zoughlami · Tunis, Tunisie 🇹🇳</div>
+</div>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('v'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
